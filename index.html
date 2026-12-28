@@ -4,23 +4,12 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#000000" />
-    <title>THE BEGINNING</title>
+    <title>Countdown</title>
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
     <main>
-      <header>
-        <span>BEGINNING_01</span>
-        <span>LIVE</span>
-      </header>
-
-      <section class="intro">
-        <p>THIS WAS NOT SUPPOSED TO BE FOUND.</p>
-        <h1>THE<br />BEGINNING</h1>
-      </section>
-
       <section class="countdown" aria-label="Countdown">
-        <p>THE GATE OPENS IN</p>
         <div role="timer" aria-live="off">
           <span id="days">04</span><i>:</i>
           <span id="hours">00</span><i>:</i>
@@ -35,21 +24,9 @@
         </div>
       </section>
 
-      <section id="reveal" class="reveal" aria-live="polite">
-        <p>YOU FOUND IT.</p>
-        <button id="copy-address" type="button">
-          <span>in-the-beginning.mcsh.gg</span>
-          <small>CLICK TO COPY</small>
-        </button>
-        <p id="copy-status" role="status"></p>
-      </section>
-
-      <p class="warning">DO NOT LOOK AWAY.</p>
-
-      <footer>
-        <span>UNKNOWN SOURCE</span>
-        <span id="cycle">CYCLE 001</span>
-      </footer>
+      <button id="server" class="server" type="button" aria-label="Copy server address">
+        in-the-beginning.mcsh.gg
+      </button>
     </main>
 
     <script src="script.js"></script>

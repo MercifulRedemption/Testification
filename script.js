@@ -1,61 +1,49 @@
 const CYCLE_MS = 4 * 24 * 60 * 60 * 1000;
-const DEADLINE_KEY = "beginning-deadline";
-const REVEAL_KEY = "beginning-revealed";
+const DEADLINE_KEY = "countdown-deadline";
+const SERVER_ADDRESS = "in-the-beginning.mcsh.gg";
 
 const elements = {
   days: document.querySelector("#days"),
   hours: document.querySelector("#hours"),
   minutes: document.querySelector("#minutes"),
   seconds: document.querySelector("#seconds"),
-  reveal: document.querySelector("#reveal"),
-  copyAddress: document.querySelector("#copy-address"),
-  copyStatus: document.querySelector("#copy-status"),
+  server: document.querySelector("#server"),
 };
 
 let deadline;
 
-function readNumber(key) {
+function readDeadline() {
   try {
-    const value = Number(localStorage.getItem(key));
+    const value = Number(localStorage.getItem(DEADLINE_KEY));
     return Number.isFinite(value) && value > 0 ? value : null;
   } catch {
     return null;
   }
 }
 
-function writeValue(key, value) {
+function saveDeadline(value) {
   try {
-    localStorage.setItem(key, String(value));
+    localStorage.setItem(DEADLINE_KEY, String(value));
   } catch {
-    // The countdown still works for this visit when storage is unavailable.
-  }
-}
-
-function wasRevealed() {
-  try {
-    return localStorage.getItem(REVEAL_KEY) === "true";
-  } catch {
-    return false;
+    // The countdown continues for this visit if storage is unavailable.
   }
 }
 
 function initializeCountdown() {
-  const storedDeadline = readNumber(DEADLINE_KEY);
+  const stored = readDeadline();
   const now = Date.now();
 
-  if (storedDeadline && storedDeadline > now) {
-    deadline = storedDeadline;
-    return false;
+  if (stored && stored > now) {
+    deadline = stored;
+    return;
   }
 
   deadline = now + CYCLE_MS;
-  writeValue(DEADLINE_KEY, deadline);
-  return Boolean(storedDeadline);
-}
+  saveDeadline(deadline);
 
-function revealAddress() {
-  elements.reveal.classList.add("visible");
-  writeValue(REVEAL_KEY, "true");
+  if (stored) {
+    elements.server.classList.add("visible");
+  }
 }
 
 function pad(value) {
@@ -66,9 +54,9 @@ function updateCountdown() {
   let remaining = deadline - Date.now();
 
   if (remaining <= 0) {
-    revealAddress();
+    elements.server.classList.add("visible");
     deadline = Date.now() + CYCLE_MS;
-    writeValue(DEADLINE_KEY, deadline);
+    saveDeadline(deadline);
     remaining = CYCLE_MS;
   }
 
@@ -84,32 +72,22 @@ function updateCountdown() {
   );
 }
 
-async function copyAddress() {
-  const address = "in-the-beginning.mcsh.gg";
-
+async function copyServerAddress() {
   try {
-    await navigator.clipboard.writeText(address);
-    elements.copyStatus.textContent = "COPIED";
+    await navigator.clipboard.writeText(SERVER_ADDRESS);
   } catch {
     const textArea = document.createElement("textarea");
-    textArea.value = address;
+    textArea.value = SERVER_ADDRESS;
     textArea.style.position = "fixed";
     textArea.style.opacity = "0";
     document.body.append(textArea);
     textArea.select();
-
-    const copied = document.execCommand("copy");
+    document.execCommand("copy");
     textArea.remove();
-    elements.copyStatus.textContent = copied ? "COPIED" : "COPY FAILED";
   }
 }
 
-const expired = initializeCountdown();
-
-if (expired || wasRevealed()) {
-  revealAddress();
-}
-
+initializeCountdown();
 updateCountdown();
 setInterval(updateCountdown, 1000);
-elements.copyAddress.addEventListener("click", copyAddress);
+elements.server.addEventListener("click", copyServerAddress);

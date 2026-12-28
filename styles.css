@@ -10,83 +10,27 @@
   box-sizing: border-box;
 }
 
-html {
-  background: var(--black);
+html,
+body {
+  min-height: 100%;
 }
 
 body {
-  min-height: 100vh;
   margin: 0;
   background: var(--black);
   color: var(--white);
-  font-family: "Courier New", Courier, monospace;
-}
-
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 10;
-  pointer-events: none;
-  opacity: 0.12;
-  background: repeating-linear-gradient(
-    to bottom,
-    transparent 0,
-    transparent 3px,
-    #fff 4px
-  );
+  font-family: Arial, Helvetica, sans-serif;
 }
 
 main {
-  width: min(960px, calc(100% - 40px));
+  display: grid;
+  place-content: center;
   min-height: 100vh;
-  margin: 0 auto;
-  padding: 24px 0 32px;
-}
-
-header,
-footer {
-  display: flex;
-  justify-content: space-between;
-  padding: 12px 0;
-  border-bottom: 1px solid var(--line);
-  color: var(--gray);
-  font-size: 0.72rem;
-  letter-spacing: 0.12em;
-}
-
-footer {
-  margin-top: 80px;
-  border-top: 1px solid var(--line);
-  border-bottom: 0;
-}
-
-.intro {
-  padding: 88px 0 64px;
-  text-align: center;
-}
-
-.intro p,
-.countdown > p,
-.warning {
-  margin: 0;
-  color: var(--gray);
-  font-size: 0.68rem;
-  letter-spacing: 0.18em;
-}
-
-h1 {
-  margin: 24px 0 0;
-  font-size: clamp(4.2rem, 16vw, 9.5rem);
-  line-height: 0.78;
-  letter-spacing: -0.12em;
-  text-transform: uppercase;
+  padding: 24px;
 }
 
 .countdown {
-  padding: 40px 0 52px;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
+  width: min(900px, 100%);
   text-align: center;
 }
 
@@ -94,12 +38,11 @@ h1 {
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: clamp(5px, 1.4vw, 16px);
-  margin-top: 26px;
-  font-size: clamp(2.8rem, 10vw, 7.2rem);
+  gap: clamp(5px, 1.5vw, 18px);
+  font-size: clamp(3rem, 12vw, 8rem);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
-  letter-spacing: -0.1em;
+  letter-spacing: -0.08em;
 }
 
 .countdown i {
@@ -111,71 +54,36 @@ h1 {
 .labels {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  width: min(700px, 100%);
-  margin: 12px auto 0;
+  margin-top: 14px;
   color: var(--gray);
-  font-size: 0.62rem;
-  letter-spacing: 0.16em;
+  font-size: clamp(0.55rem, 1.2vw, 0.72rem);
+  letter-spacing: 0.14em;
 }
 
-.reveal {
+.server {
   display: none;
-  margin-top: 64px;
-  padding: 28px;
-  border: 1px solid var(--white);
-  text-align: center;
-}
-
-.reveal.visible {
-  display: block;
-}
-
-.reveal > p:first-child {
-  margin: 0 0 22px;
-  font-size: 0.72rem;
-  letter-spacing: 0.18em;
-}
-
-.reveal button {
-  width: 100%;
+  width: min(700px, 100%);
+  margin: 64px auto 0;
   padding: 20px;
   border: 1px solid var(--white);
   background: var(--black);
   color: var(--white);
   font: inherit;
+  font-size: clamp(1rem, 4vw, 2rem);
+  font-weight: 700;
+  overflow-wrap: anywhere;
   cursor: pointer;
 }
 
-.reveal button:hover,
-.reveal button:focus-visible {
+.server.visible {
+  display: block;
+}
+
+.server:hover,
+.server:focus-visible {
   background: var(--white);
   color: var(--black);
   outline: none;
-}
-
-.reveal button span {
-  display: block;
-  overflow-wrap: anywhere;
-  font-size: clamp(1.1rem, 4vw, 2.2rem);
-  font-weight: 700;
-}
-
-.reveal button small {
-  display: block;
-  margin-top: 10px;
-  font-size: 0.62rem;
-  letter-spacing: 0.16em;
-}
-
-#copy-status {
-  min-height: 1em;
-  margin: 16px 0 0;
-  font-size: 0.72rem;
-}
-
-.warning {
-  margin-top: 70px;
-  text-align: center;
 }
 
 @keyframes blink {
@@ -186,25 +94,20 @@ h1 {
 
 @media (max-width: 580px) {
   main {
-    width: calc(100% - 28px);
-  }
-
-  .intro {
-    padding: 72px 0 52px;
-  }
-
-  .countdown {
-    padding-bottom: 42px;
+    padding: 16px;
   }
 
   .countdown > div[role="timer"] {
     gap: 2px;
-    font-size: clamp(2.2rem, 13vw, 4.2rem);
+    font-size: clamp(2.4rem, 13vw, 4.2rem);
   }
 
   .labels {
-    font-size: 0.54rem;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.06em;
+  }
+
+  .server {
+    margin-top: 48px;
   }
 }
 
